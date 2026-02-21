@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AWS Credentials",
+        "description": "Enter your AWS credentials for Amazon Polly",
+        "data": {
+          "aws_access_key_id": "AWS Access Key ID",
+          "aws_secret_access_key": "AWS Secret Access Key",
+          "region_name": "AWS Region"
+        }
+      },
+      "voice": {
+        "title": "Voice Settings",
+        "description": "Select voice and audio settings",
+        "data": {
+          "voice": "Voice",
+          "engine": "Engine",
+          "output_format": "Output Format",
+          "sample_rate": "Sample Rate",
+          "text_type": "Text Type"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid AWS credentials",
+      "no_voices": "Could not fetch voices from AWS",
+      "unknown": "Unknown error occurred"
+    },
+    "abort": {
+      "already_configured": "This voice is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polly TTS Options",
+        "data": {
+          "engine": "Engine",
+          "output_format": "Output Format",
+          "sample_rate": "Sample Rate"
+        }
+      }
+    }
+  }
+}

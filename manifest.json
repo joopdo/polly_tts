@@ -1,0 +1,12 @@
+{
+  "domain": "polly_tts",
+  "name": "Polly TTS",
+  "codeowners": ["@jschlyter", "@joopdo"],
+  "documentation": "https://github.com/joopdo/polly_tts",
+  "iot_class": "cloud_push",
+  "version": "1.0.0",
+  "loggers": ["boto3", "botocore", "s3transfer"],
+  "requirements": ["boto3==1.37.1"],
+  "config_flow": true,
+  "integration_type": "service"
+}
