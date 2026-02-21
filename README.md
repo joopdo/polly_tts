@@ -67,3 +67,7 @@ data:
     Modern TTS Entity implementation by @joopdo
     Largely vibe-coded with Claude Opus 4 🤖
 
+
+````
+<img width="402" height="446" alt="Schermafdruk van 2026-02-21 21-59-54" src="https://github.com/user-attachments/assets/12d1334f-cfc0-4059-afb7-f8777322323f" />
+<img width="321" height="864" alt="Schermafdruk van 2026-02-21 22-00-28" src="https://github.com/user-attachments/assets/0d1011ec-07ea-46f8-8525-85e42938dc9e" />
