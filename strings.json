@@ -37,8 +37,16 @@
         "title": "Polly TTS Options",
         "data": {
           "engine": "Engine",
-          "output_format": "Output Format",
-          "sample_rate": "Sample Rate"
+          "output_format": "Output Format (batch)",
+          "sample_rate": "Sample Rate (batch)",
+          "streaming": "Streaming TTS (assist pipeline)",
+          "stream_sample_rate": "Streaming sample rate (PCM)",
+          "stream_boost_db": "Streaming volume boost (dB)"
+        },
+        "data_description": {
+          "streaming": "Synthesise sentence-by-sentence as the assistant replies, for low latency and to allow a spoken filler during searches. Turn off to fall back to a single batch clip. Direct tts.speak calls and the alarm always use batch.",
+          "stream_sample_rate": "PCM sample rate for streaming. Polly supports 8000 or 16000; 16000 is best for speech.",
+          "stream_boost_db": "Volume boost applied to streaming audio (soft-limited so it can't clip). 0 disables. Matches the batch path's 8 dB by default."
         }
       }
     }

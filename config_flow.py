@@ -20,15 +20,22 @@ from .const import (
     CONF_REGION,
     CONF_SAMPLE_RATE,
     CONF_SECRET_ACCESS_KEY,
+    CONF_STREAM_BOOST_DB,
+    CONF_STREAM_SAMPLE_RATE,
+    CONF_STREAMING,
     CONF_TEXT_TYPE,
     CONF_VOICE,
     DEFAULT_ENGINE,
     DEFAULT_OUTPUT_FORMAT,
     DEFAULT_REGION,
     DEFAULT_SAMPLE_RATE,
+    DEFAULT_STREAM_BOOST_DB,
+    DEFAULT_STREAM_SAMPLE_RATE,
+    DEFAULT_STREAMING,
     DEFAULT_TEXT_TYPE,
     DEFAULT_VOICE,
     DOMAIN,
+    STREAM_PCM_SAMPLE_RATES,
     SUPPORTED_ENGINES,
     SUPPORTED_OUTPUT_FORMATS,
     SUPPORTED_REGIONS,
@@ -147,15 +154,15 @@ class PollyTTSConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         config_entry: config_entries.ConfigEntry,
     ) -> config_entries.OptionsFlow:
         """Get the options flow."""
-        return PollyTTSOptionsFlow(config_entry)
+        return PollyTTSOptionsFlow()
 
 
 class PollyTTSOptionsFlow(config_entries.OptionsFlow):
-    """Handle options flow."""
+    """Handle options flow.
 
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        """Initialize options flow."""
-        self.config_entry = config_entry
+    HA injects ``self.config_entry`` as a read-only property; assigning it (as
+    older code did) raises AttributeError in current HA, so we don't.
+    """
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -186,6 +193,25 @@ class PollyTTSOptionsFlow(config_entries.OptionsFlow):
                             CONF_SAMPLE_RATE, DEFAULT_SAMPLE_RATE
                         ),
                     ): vol.In(SUPPORTED_SAMPLE_RATES),
+                    # --- Streaming (assist pipeline) ---
+                    vol.Required(
+                        CONF_STREAMING,
+                        default=self.config_entry.options.get(
+                            CONF_STREAMING, DEFAULT_STREAMING
+                        ),
+                    ): bool,
+                    vol.Required(
+                        CONF_STREAM_SAMPLE_RATE,
+                        default=self.config_entry.options.get(
+                            CONF_STREAM_SAMPLE_RATE, DEFAULT_STREAM_SAMPLE_RATE
+                        ),
+                    ): vol.In(STREAM_PCM_SAMPLE_RATES),
+                    vol.Required(
+                        CONF_STREAM_BOOST_DB,
+                        default=self.config_entry.options.get(
+                            CONF_STREAM_BOOST_DB, DEFAULT_STREAM_BOOST_DB
+                        ),
+                    ): vol.All(vol.Coerce(float), vol.Range(min=0, max=20)),
                 }
             ),
         )
